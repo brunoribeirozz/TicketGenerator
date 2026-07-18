@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('labels', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('order_id')->constrained()->cascadeOnDelete();
+
+            $table->decimal('weight', 8, 3);
+            $table->integer('current_volume');
+            $table->integer('total_volumes');
             $table->timestamps();
         });
     }
